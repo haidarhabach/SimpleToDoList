@@ -1,5 +1,5 @@
 <?php
-// Predefined task collection
+// Task collection
 $tasks = [
     [
         "description" => "Buy groceries",
@@ -15,42 +15,38 @@ $tasks = [
     ],
     [
         "description" => "Exercise",
+        "completed" => true
+    ],
+    [
+        "description" => "Clean house",
         "completed" => false
     ]
 ];
 
 // Read input
 $taskIndex = trim(fgets(STDIN));
-$newStatus = trim(fgets(STDIN));
 
-// Convert inputs to appropriate types
+// Convert the task index to integer
 $index = (int)$taskIndex;
-$completed = ($newStatus === "true");
 
-// Update the task
-$tasks[$index]["completed"] = $completed;
+// Store the removed task description
+$removedTask = $tasks[$index]["description"];
 
-// Display the updated task message
-$statusText = $completed ? "completed" : "pending";
-echo "Updated task " . $index . ": " . $tasks[$index]["description"] . " - Status changed to " . $statusText . "\n";
+// Remove the task using unset()
+unset($tasks[$index]);
 
-// Display all tasks with their status
+// Reindex the array using array_values()
+$tasks = array_values($tasks);
+
+// Display the removed task
+echo "Removed task: " . $removedTask . "\n";
+
+// Display remaining tasks
 foreach ($tasks as $i => $task) {
-    $taskStatus = $task["completed"] ? "completed" : "pending";
-    echo "Task " . $i . ": " . $task["description"] . " - Status: " . $taskStatus . "\n";
+    $status = $task["completed"] ? "completed" : "pending";
+    echo "Task " . $i . ": " . $task["description"] . " - Status: " . $status . "\n";
 }
 
-// Count completed and pending tasks
-$completedCount = 0;
-$pendingCount = 0;
-foreach ($tasks as $task) {
-    if ($task["completed"]) {
-        $completedCount++;
-    } else {
-        $pendingCount++;
-    }
-}
-
-// Display the summary
-echo "Total tasks: " . count($tasks) . ", Completed: " . $completedCount . ", Pending: " . $pendingCount;
+// Display summary
+echo "Remaining tasks: " . count($tasks) . "\n";
 ?>
