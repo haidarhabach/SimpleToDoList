@@ -1,5 +1,5 @@
 <?php
-// Task collection
+// Predefined task collection
 $tasks = [
     [
         "description" => "Buy groceries",
@@ -20,33 +20,32 @@ $tasks = [
     [
         "description" => "Clean house",
         "completed" => false
+    ],
+    [
+        "description" => "Call mom",
+        "completed" => true
     ]
 ];
 
-// Read input
-$taskIndex = trim(fgets(STDIN));
+// Read filter type input
+$filterType = trim(fgets(STDIN));
 
-// Convert the task index to integer
-$index = (int)$taskIndex;
+// TODO: Write your code below
+// Use foreach loop to iterate through tasks
+// Use conditional logic to filter tasks based on completion status
+// Display results in the required format
 
-// Store the removed task description
-$removedTask = $tasks[$index]["description"];
+echo "Showing $filterType tasks:\n";
 
-// Remove the task using unset()
-unset($tasks[$index]);
-
-// Reindex the array using array_values()
-$tasks = array_values($tasks);
-
-// Display the removed task
-echo "Removed task: " . $removedTask . "\n";
-
-// Display remaining tasks
-foreach ($tasks as $i => $task) {
-    $status = $task["completed"] ? "completed" : "pending";
-    echo "Task " . $i . ": " . $task["description"] . " - Status: " . $status . "\n";
+$count = 0;
+foreach ($tasks as $index => $task) {
+    if (($filterType == "completed" && $task["completed"] == true) || 
+        ($filterType == "pending" && $task["completed"] == false)) {
+        echo "Task $index: " . $task["description"] . "\n";
+        $count++;
+    }
 }
 
-// Display summary
-echo "Remaining tasks: " . count($tasks) . "\n";
+$totalTasks = count($tasks);
+echo "Found $count $filterType tasks out of $totalTasks total tasks";
 ?>
