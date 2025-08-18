@@ -1,5 +1,5 @@
 <?php
-// Initial task collection
+// Task collection
 $tasks = [
     [
         "description" => "Buy groceries",
@@ -8,24 +8,27 @@ $tasks = [
     [
         "description" => "Walk the dog", 
         "completed" => true
+    ],
+    [
+        "description" => "Read a book",
+        "completed" => false
     ]
 ];
 
 // Read input
-$newDescription = trim(fgets(STDIN));
-$newStatusString = trim(fgets(STDIN));
+$format = trim(fgets(STDIN));
 
-// Convert the status string to boolean and add the new task to the array
-$newCompleted = ($newStatusString === "true");
-$tasks[] = [
-    "description" => $newDescription,
-    "completed" => $newCompleted
-];
-
-// Display the updated task list in the required format
-echo "Total tasks: " . count($tasks) . "\n";
-for ($i = 0; $i < count($tasks); $i++) {
-    $status = $tasks[$i]["completed"] ? "completed" : "pending";
-    echo "Task " . $i . ": " . $tasks[$i]["description"] . " - Status: " . $status . "\n";
+// TODO: Write your code here to iterate through tasks and display them based on the format
+$index = 0;
+foreach ($tasks as $task) {
+    if ($format == "simple") {
+        echo $index . ": " . $task["description"] . "\n";
+    } else if ($format == "detailed") {
+        $status = $task["completed"] ? "completed" : "pending";
+        echo "Task " . $index . ": " . $task["description"] . " - Status: " . $status . "\n";
+    }
+    $index++;
 }
+
+echo "Displayed " . count($tasks) . " tasks in " . $format . " format";
 ?>
