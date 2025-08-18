@@ -1,5 +1,5 @@
 <?php
-// Task collection
+// Predefined task collection
 $tasks = [
     [
         "description" => "Buy groceries",
@@ -12,23 +12,45 @@ $tasks = [
     [
         "description" => "Read a book",
         "completed" => false
+    ],
+    [
+        "description" => "Exercise",
+        "completed" => false
     ]
 ];
 
 // Read input
-$format = trim(fgets(STDIN));
+$taskIndex = trim(fgets(STDIN));
+$newStatus = trim(fgets(STDIN));
 
-// TODO: Write your code here to iterate through tasks and display them based on the format
-$index = 0;
-foreach ($tasks as $task) {
-    if ($format == "simple") {
-        echo $index . ": " . $task["description"] . "\n";
-    } else if ($format == "detailed") {
-        $status = $task["completed"] ? "completed" : "pending";
-        echo "Task " . $index . ": " . $task["description"] . " - Status: " . $status . "\n";
-    }
-    $index++;
+// Convert inputs to appropriate types
+$index = (int)$taskIndex;
+$completed = ($newStatus === "true");
+
+// Update the task
+$tasks[$index]["completed"] = $completed;
+
+// Display the updated task message
+$statusText = $completed ? "completed" : "pending";
+echo "Updated task " . $index . ": " . $tasks[$index]["description"] . " - Status changed to " . $statusText . "\n";
+
+// Display all tasks with their status
+foreach ($tasks as $i => $task) {
+    $taskStatus = $task["completed"] ? "completed" : "pending";
+    echo "Task " . $i . ": " . $task["description"] . " - Status: " . $taskStatus . "\n";
 }
 
-echo "Displayed " . count($tasks) . " tasks in " . $format . " format";
+// Count completed and pending tasks
+$completedCount = 0;
+$pendingCount = 0;
+foreach ($tasks as $task) {
+    if ($task["completed"]) {
+        $completedCount++;
+    } else {
+        $pendingCount++;
+    }
+}
+
+// Display the summary
+echo "Total tasks: " . count($tasks) . ", Completed: " . $completedCount . ", Pending: " . $pendingCount;
 ?>
