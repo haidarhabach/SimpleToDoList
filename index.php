@@ -1,51 +1,46 @@
 <?php
-// Predefined task collection
-$tasks = [
-    [
-        "description" => "Buy groceries",
-        "completed" => false
-    ],
-    [
-        "description" => "Walk the dog", 
-        "completed" => true
-    ],
-    [
-        "description" => "Read a book",
-        "completed" => false
-    ],
-    [
-        "description" => "Exercise",
-        "completed" => true
-    ],
-    [
-        "description" => "Clean house",
-        "completed" => false
-    ],
-    [
-        "description" => "Call mom",
-        "completed" => true
-    ]
-];
+// Read input
+$input = trim(fgets(STDIN));
 
-// Read filter type input
-$filterType = trim(fgets(STDIN));
-
-// TODO: Write your code below
-// Use foreach loop to iterate through tasks
-// Use conditional logic to filter tasks based on completion status
-// Display results in the required format
-
-echo "Showing $filterType tasks:\n";
-
-$count = 0;
-foreach ($tasks as $index => $task) {
-    if (($filterType == "completed" && $task["completed"] == true) || 
-        ($filterType == "pending" && $task["completed"] == false)) {
-        echo "Task $index: " . $task["description"] . "\n";
-        $count++;
-    }
+// Initialize task collections based on input
+if ($input == "empty") {
+    $tasks = [];
+} else {
+    $tasks = [
+        [
+            "description" => "Buy groceries",
+            "completed" => false
+        ],
+        [
+            "description" => "Walk the dog", 
+            "completed" => true
+        ]
+    ];
 }
 
-$totalTasks = count($tasks);
-echo "Found $count $filterType tasks out of $totalTasks total tasks";
+// Check if tasks array is empty using count() function
+if (count($tasks) == 0) {
+    echo "No tasks available. Your to-do list is empty!\n";
+    echo "Total tasks: 0";
+} else {
+    // Display all tasks
+    for ($i = 0; $i < count($tasks); $i++) {
+        $status = $tasks[$i]["completed"] ? "completed" : "pending";
+        echo "Task " . $i . ": " . $tasks[$i]["description"] . " - Status: " . $status . "\n";
+    }
+    
+    // Calculate completed and pending counts
+    $completed = 0;
+    $pending = 0;
+    
+    for ($i = 0; $i < count($tasks); $i++) {
+        if ($tasks[$i]["completed"]) {
+            $completed++;
+        } else {
+            $pending++;
+        }
+    }
+    
+    echo "Total tasks: " . count($tasks) . ", Completed: " . $completed . ", Pending: " . $pending;
+}
 ?>
